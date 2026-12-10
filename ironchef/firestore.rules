@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function admin(){return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));}
+  function validVector(v){return v is list && v.size()==7 && v[0] is int && v[0]>=0 && v[0]<=10 && v[1] is int && v[1]>=0 && v[1]<=5 && v[2] is int && v[2]>=0 && v[2]<=5 && v[3] is int && v[3]>=0 && v[3]<=5 && v[4] is int && v[4]>=0 && v[4]<=5 && v[5] is int && v[5]>=0 && v[5]<=5 && v[6] is int && v[6]>=0 && v[6]<=5;}
+  function validScore(){let d=request.resource.data;return d.keys().hasOnly(['round','name','scores','notes','uid','code','created']) && d.round is int && d.round>=0 && d.round<=3 && d.name is string && d.name.size()>0 && d.name.size()<=100 && d.notes is string && d.notes.size()<=1000 && d.scores.keys().hasOnly(['a','b']) && validVector(d.scores.a) && validVector(d.scores.b) && d.created==request.time;}
+  match /admins/{uid}{allow get: if request.auth!=null && request.auth.uid==uid;}
+  match /event/settings{allow read: if request.auth!=null; allow write: if admin();}
+  match /event/private{allow read,write: if admin();}
+  match /event/board{allow read: if true; allow write: if admin();}
+  match /scores/{id}{allow read,delete: if admin(); allow create: if validScore() && (admin() || (request.auth!=null && request.resource.data.uid==request.auth.uid && id==request.auth.uid+'_'+string(request.resource.data.round) && request.resource.data.round==get(/databases/$(database)/documents/event/settings).data.round && request.resource.data.code==get(/databases/$(database)/documents/event/private).data.code)); allow update: if admin() && validScore();}
+  match /bonuses/{id}{allow read,write: if admin();}
+ }
+}
