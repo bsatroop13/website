@@ -1,0 +1,24 @@
+{
+  "id": "/ironchef/hq",
+  "name": "Troop 13 Iron Chef HQ",
+  "short_name": "Iron Chef HQ",
+  "start_url": "./?view=admin",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#242424",
+  "theme_color": "#A83D2D",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
