@@ -37,7 +37,7 @@ body:not(.view-admin) header nav{display:none}.judge-wait{text-align:center;max-
 
 .view-board .showboard:has(.project-agenda) {
   padding: 2vh 3vw;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .view-board .show-grid {
