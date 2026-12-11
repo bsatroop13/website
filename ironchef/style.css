@@ -22,3 +22,24 @@ body:not(.view-admin) header nav{display:none}.judge-wait{text-align:center;max-
 .round-actions button.primary{background:#a83d2d;color:white;}
 @media(max-width:600px){.view-admin .round-control{padding:18px;}.round-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.round-actions select{grid-column:1/-1;}.round-actions button{font-size:15px;padding:10px 6px;}}
 @media(prefers-color-scheme:dark){.view-admin .round-status.round-closed{background:#403934;color:#f0ddd1;}.view-admin .round-status.round-open{background:#304331;color:#d3ebc8;}}
+.view-board .project-agenda {
+  width: 100%;
+  max-width: none;
+  font-size: clamp(20px, 3.5vh, 48px);
+  line-height: 1.15;
+}
+
+.view-board .project-agenda .agenda-row {
+  grid-template-columns: 16vw 1fr;
+  gap: 2vw;
+  padding: .65vh 0;
+}
+
+.view-board .showboard:has(.project-agenda) {
+  padding: 2vh 3vw;
+  justify-content: flex-start;
+}
+
+.view-board .show-grid {
+  width: 100%;
+}
